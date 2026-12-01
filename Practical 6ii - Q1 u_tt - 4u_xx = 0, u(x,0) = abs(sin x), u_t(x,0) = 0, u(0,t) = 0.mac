@@ -1,0 +1,24 @@
+/* Practical 6(ii): Wave equation, semi-infinite string with a fixed end
+   Conditions: u(x,0) = f(x), u_t(x,0) = g(x), u(0,t) = 0, x in [0,inf), t > 0.
+   Q.1 u_tt - 4u_xx = 0; u(x,0) = |sin x|, u_t(x,0) = 0; u(0,t) = 0.
+
+   Note: formula copied as given in the handout. For a fixed end the textbook
+   formula has a minus sign, f(x+ct) - f(ct-x), in the x < ct branch. */
+
+kill(all);
+
+u(x,t):=if(x>c*t) then (1/2)*(f(x+c*t)+f(x-c*t))+
+          (1/(2*c))*integrate(g(a),a,x-c*t,x+c*t)
+        else if (x<c*t) then (1/2)*(f(x+c*t)+f(c*t-x))+
+          (1/(2*c))*integrate(g(a),a,c*t-x,x+c*t);
+
+c:2;
+f(x):=abs(sin(x));
+g(x):=0;
+
+u(x,t);
+u(7,9);
+
+load(draw)$
+wxdraw2d(explicit(u(x,0),x,0,10),title="Wave at t=0");
+wxdraw2d(explicit(u(x,1),x,3,10),title="Wave at t=1");

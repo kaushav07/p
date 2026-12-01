@@ -1,0 +1,20 @@
+/* Practical 0: Plotting curves and surfaces in space
+   2.2 Plot the surfaces in Q.77-80 (Thomas and Finney):
+   77. x = u cos v, y = u sin v, z = u,                           0 <= u <= 2, 0 <= v <= 2*pi
+   78. x = u cos v, y = u sin v, z = v,                           0 <= u <= 2, 0 <= v <= 2*pi
+   79. x = (2 + cos u) cos v, y = (2 + cos u) sin v, z = sin u,   0 <= u, v <= 2*pi
+   80. x = 2 cos u cos v, y = 2 cos u sin v, z = 2 sin u,         0 <= u <= 2*pi, 0 <= v <= pi */
+
+/* Q.77 */
+draw3d(parametric_surface(u*cos(v), u*sin(v), u, u, 0, 2, v, 0, 2*%pi));
+
+/* Q.78 */
+draw3d(parametric_surface(u*cos(v), u*sin(v), v, u, 0, 2, v, 0, 2*%pi));
+
+/* Q.79 */
+draw3d(parametric_surface((2+cos(u))*cos(v), (2+cos(u))*sin(v), sin(u),
+                          u, 0, 2*%pi, v, 0, 2*%pi));
+
+/* Q.80 */
+draw3d(parametric_surface(2*cos(u)*cos(v), 2*cos(u)*sin(v), 2*sin(u),
+                          u, 0, 2*%pi, v, 0, %pi));

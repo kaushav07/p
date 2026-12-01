@@ -1,0 +1,25 @@
+/* Practical 4: Vibrating string by D'Alembert's formula
+   Problem: u_tt = c^2 u_xx, u(x,0) = f(x), u_t(x,0) = g(x), x in R, t > 0.
+   Q.1 u_tt - u_xx = 0, u(x,0) = sin x, u_t(x,0) = x^2. */
+
+kill(all);
+
+u(x,t):=(f(x+c*t)+f(x-c*t))/2 + (1/(2*c))*(integrate(g(a),a,x-c*t,x+c*t));
+f(x):=sin(x);
+g(x):=x^2;
+c:1;
+
+u(x,t);
+ratsimp(%);
+'u(x,t)=%;
+
+load(draw)$
+wxdraw2d(explicit(u(x,0),x,-2,2),title="Wave at t=0");
+wxdraw2d(explicit(u(x,1),x,-2,2),title="Wave at t=1");
+wxdraw2d(explicit(u(x,2),x,-2,2),title="Wave at t=2");
+wxdraw2d([color=red,explicit(u(x,0),x,-2,2),
+          color=blue,explicit(u(x,1),x,-2,2),
+          color=green,explicit(u(x,2),x,-2,2)]);
+
+wxplot3d(u(x,t),[x,-8,8],[t,0,5]);
+wxdraw3d(explicit(u(x,t),x,-8,8,t,0,5));

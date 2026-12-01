@@ -1,0 +1,21 @@
+/* Practical 6(iii): Wave equation, semi-infinite string with a free end
+   Q.2 u_tt - 9u_xx = 0; u(x,0) = 0, u_t(x,0) = x^3; u_x(0,t) = 0. */
+
+kill(all);
+
+u(x,t):= if(x>c*t) then (1/2)*(f(x+c*t)+f(x-c*t))+
+           (1/(2*c))*integrate(g(a),a,x-c*t,x+c*t)
+         else if (x<c*t) then (1/2)*(f(x+c*t)+f(c*t-x))+(1/(2*c))*
+           (integrate(g(a),a,0,x+c*t)+integrate(g(a),a,0,c*t-x));
+
+c:3;
+f(x):=0;
+g(x):=x^3;
+
+u(x,t);
+u(7,9);
+
+load(draw)$
+wxdraw2d(explicit(u(x,0),x,0,2),title="Wave at t=0");
+wxdraw2d(explicit(u(x,1),x,0,2),title="Wave at t=1");
+wxdraw2d(explicit(u(x,2),x,0,2),title="Wave at t=2");

@@ -1,0 +1,18 @@
+/* Practical 0: Plotting curves and surfaces in space
+   1.2 Plot the space curves in Q.58-61 (Thomas and Finney):
+   58. r(t) = (sin t - t cos t) i + (cos t + t sin t) j + t^2 k,  0 <= t <= 6*pi
+   59. r(t) = sqrt(2) t i + e^t j + e^(-t) k,                     -2 <= t <= 3
+   60. r(t) = (sin 2t) i + ln(1 + t) j + t k,                     0 <= t <= 4*pi
+   61. r(t) = ln(t^2 + 2) i + atan(3t) j + sqrt(t^2 + 1) k,      -3 <= t <= 5 */
+
+/* Q.58 */
+draw3d(nticks=300, parametric(sin(t)-t*cos(t), cos(t)+t*sin(t), t^2, t, 0, 6*%pi));
+
+/* Q.59 */
+draw3d(nticks=300, parametric(sqrt(2)*t, %e^t, %e^(-t), t, -2, 3));
+
+/* Q.60 */
+draw3d(nticks=300, parametric(sin(2*t), log(1+t), t, t, 0, 4*%pi));
+
+/* Q.61 */
+draw3d(nticks=300, parametric(log(t^2+2), atan(3*t), sqrt(t^2+1), t, -3, 5));

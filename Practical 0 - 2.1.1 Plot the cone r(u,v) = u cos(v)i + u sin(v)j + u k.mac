@@ -1,0 +1,21 @@
+/* Practical 0: Plotting curves and surfaces in space
+   2.1.1 A cone: r(u, v) = u cos(v) i + u sin(v) j + u k, 0 <= u <= 1, 0 <= v <= 2*pi. */
+
+draw3d(
+  parametric_surface(u*cos(v), u*sin(v), u,
+                     u, 0, 1, v, 0, 2*%pi)
+);
+
+draw3d(
+  user_preamble = "set xyplane at 0",
+  proportional_axes = xyz,
+  xaxis = true, xaxis_type = solid, xaxis_color = red,
+  xrange = [-1, 1],
+  yaxis = true, yaxis_type = solid, yaxis_color = green,
+  yrange = [-1, 1],
+  zaxis = true, zaxis_type = solid, zaxis_color = violet,
+  zrange = [0, 2],
+  nticks = 200,
+  parametric_surface(u*cos(v), u*sin(v), u,
+                     u, 0, 1, v, 0, 2*%pi)
+);
